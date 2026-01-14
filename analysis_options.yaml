@@ -1,0 +1,64 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
+# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
+# invoked from the command line by running `flutter analyze`.
+
+# The following line activates a set of recommended lints for Flutter apps,
+# packages, and plugins designed to encourage good coding practices.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/generated/**"
+  errors:
+    # Treat missing required parameters as errors
+    missing_required_param: error
+    # Treat missing return types as errors
+    missing_return: error
+    # Treat invalid assignment as errors
+    invalid_assignment: error
+
+linter:
+  rules:
+    # Enforce logging instead of print statements
+    avoid_print: true
+
+    # Code quality
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_fields: true
+    prefer_final_in_for_each: true
+    prefer_final_locals: true
+
+    # Type safety
+    always_declare_return_types: true
+    avoid_dynamic_calls: true
+    avoid_relative_lib_imports: true
+    prefer_single_quotes: true
+
+    # Best practices
+    avoid_empty_else: true
+    avoid_redundant_argument_values: true
+    avoid_returning_null_for_future: true
+    avoid_unnecessary_containers: true
+    avoid_unused_constructor_parameters: true
+    avoid_void_async: true
+    cancel_subscriptions: true
+    close_sinks: true
+    prefer_is_empty: true
+    prefer_is_not_empty: true
+    use_key_in_widget_constructors: true
+
+    # Documentation
+    public_member_api_docs: false # Optional - can enable later
+
+    # Style
+    sort_pub_dependencies: false  # Disabled - dependencies organized by category
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options

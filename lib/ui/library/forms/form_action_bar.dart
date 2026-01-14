@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:steadfast_flutter/ui/library/buttons/buttons.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/space.dart';
+
+/// Form action bar component.
+///
+/// Reusable bottom action bar for forms with:
+/// - Left side: Optional action icon buttons
+/// - Right side: Cancel and primary action buttons
+class FormActionBar extends StatelessWidget {
+  const FormActionBar({
+    super.key,
+    this.leftActions,
+    required this.onCancel,
+    required this.onPrimary,
+    required this.primaryLabel,
+    this.primaryLoading = false,
+    this.primaryDisabled = false,
+    this.cancelDisabled = false,
+  });
+
+  /// Left side action buttons (icon buttons).
+  final List<Widget>? leftActions;
+
+  /// Cancel button callback.
+  final VoidCallback onCancel;
+
+  /// Primary action button callback.
+  final VoidCallback? onPrimary;
+
+  /// Primary button label.
+  final String primaryLabel;
+
+  /// Primary button loading state.
+  final bool primaryLoading;
+
+  /// Primary button disabled state.
+  final bool primaryDisabled;
+
+  /// Cancel button disabled state.
+  final bool cancelDisabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Space.lg),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Left side: Action buttons
+          if (leftActions != null && leftActions!.isNotEmpty)
+            Row(children: leftActions!)
+          else
+            const SizedBox.shrink(),
+          // Right side: Cancel and Primary buttons
+          Row(
+            children: [
+              ButtonTertiary(
+                onPressed: cancelDisabled ? null : onCancel,
+                label: 'Cancel',
+                disabled: cancelDisabled,
+              ),
+              const SizedBox(width: Space.sm),
+              ButtonPrimary(
+                onPressed: onPrimary,
+                label: primaryLabel,
+                isLoading: primaryLoading,
+                disabled: primaryDisabled,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

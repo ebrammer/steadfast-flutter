@@ -1,0 +1,175 @@
+import 'package:flutter/material.dart';
+
+/// App theme abstraction layer.
+///
+/// Provides semantic color names that read from Material ColorScheme.
+/// This decouples widgets from Material, allowing easy theme system swaps.
+/// Widgets should use AppTheme.of(context) instead of Theme.of(context).colorScheme.
+class AppTheme {
+  const AppTheme._(this._colorScheme);
+
+  final ColorScheme _colorScheme;
+
+  /// Get AppTheme from BuildContext
+  static AppTheme of(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return AppTheme._(colorScheme);
+  }
+
+  /// Color properties
+  AppThemeColors get color => AppThemeColors(_colorScheme);
+
+  /// Brightness (light/dark mode)
+  Brightness get brightness => _colorScheme.brightness;
+
+  /// Check if dark mode
+  bool get isDark => _colorScheme.brightness == Brightness.dark;
+}
+
+/// Semantic color properties.
+///
+/// All colors read from Material ColorScheme but provide semantic naming.
+class AppThemeColors {
+  const AppThemeColors(this._colorScheme);
+
+  final ColorScheme _colorScheme;
+
+  // ============================================================================
+  // Button Colors
+  // ============================================================================
+
+  /// Primary button background (default state)
+  Color get buttonPrimary => _colorScheme.primary;
+
+  /// Primary button text
+  Color get buttonPrimaryText => _colorScheme.onPrimary;
+
+  /// Primary button background (disabled state)
+  Color get buttonPrimaryDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.12);
+
+  /// Primary button text (disabled state)
+  Color get buttonPrimaryTextDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  /// Secondary button background (gray scale)
+  Color get buttonSecondary => _colorScheme.surfaceContainer;
+
+  /// Secondary button text
+  Color get buttonSecondaryText => _colorScheme.onSurface;
+
+  /// Secondary button background (disabled state)
+  Color get buttonSecondaryDisabled => _colorScheme.surfaceContainer;
+
+  /// Secondary button text (disabled state)
+  Color get buttonSecondaryTextDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  /// Secondary button icon
+  Color get buttonSecondaryIcon => _colorScheme.onSurface;
+
+  /// Secondary button icon (disabled)
+  Color get buttonSecondaryIconDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  /// Tertiary button background (transparent)
+  Color get buttonTertiary => Colors.transparent;
+
+  /// Tertiary button text (default)
+  Color get buttonTertiaryText => _colorScheme.onSurface.withValues(alpha: 0.7);
+
+  /// Tertiary button text (active state)
+  Color get buttonTertiaryTextActive => _colorScheme.onSurface;
+
+  /// Tertiary button text (disabled)
+  Color get buttonTertiaryTextDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  /// Tertiary button icon (default)
+  Color get buttonTertiaryIcon => _colorScheme.onSurface.withValues(alpha: 0.7);
+
+  /// Tertiary button icon (active state)
+  Color get buttonTertiaryIconActive => _colorScheme.primary;
+
+  /// Tertiary button icon (disabled)
+  Color get buttonTertiaryIconDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  /// Outline button background (transparent)
+  Color get buttonOutline => Colors.transparent;
+
+  /// Outline button text
+  Color get buttonOutlineText => _colorScheme.onSurface;
+
+  /// Outline button text (disabled)
+  Color get buttonOutlineTextDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  /// Outline button icon
+  Color get buttonOutlineIcon => _colorScheme.onSurface;
+
+  /// Outline button icon (disabled)
+  Color get buttonOutlineIconDisabled =>
+      _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  /// Outline button border
+  Color get buttonOutlineBorder => _colorScheme.outline;
+
+  // ============================================================================
+  // Background Colors
+  // ============================================================================
+
+  /// Main background
+  Color get background => _colorScheme.surface;
+
+  /// Secondary background (elevated surfaces)
+  Color get backgroundSecondary => _colorScheme.surfaceContainer;
+
+  /// Tertiary background
+  Color get backgroundTertiary => _colorScheme.surfaceContainerLow;
+
+  // ============================================================================
+  // Text Colors
+  // ============================================================================
+
+  /// Primary text color
+  Color get textPrimary => _colorScheme.onSurface;
+
+  /// Secondary text color
+  Color get textSecondary => _colorScheme.onSurface.withValues(alpha: 0.7);
+
+  /// Tertiary text color
+  Color get textTertiary => _colorScheme.onSurface.withValues(alpha: 0.5);
+
+  /// Inverse text (for dark backgrounds)
+  Color get textInverse => _colorScheme.onPrimary;
+
+  /// Disabled text
+  Color get textDisabled => _colorScheme.onSurface.withValues(alpha: 0.38);
+
+  // ============================================================================
+  // Border Colors
+  // ============================================================================
+
+  /// Default border
+  Color get borderDefault => _colorScheme.outline;
+
+  /// Focus border
+  Color get borderFocus => _colorScheme.primary;
+
+  /// Error border
+  Color get borderError => _colorScheme.error;
+
+  // ============================================================================
+  // Status Colors
+  // ============================================================================
+
+  /// Success color
+  Color get success => _colorScheme.tertiary;
+
+  /// Warning color
+  Color get warning => _colorScheme.tertiary;
+
+  /// Error color
+  Color get error => _colorScheme.error;
+}

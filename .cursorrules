@@ -1,0 +1,174 @@
+# Cursor Rules
+
+## Code Style
+- Do not use emojis in code, documentation, or comments.
+
+## Code Quality Standards
+- **CRITICAL - Listing Changed Files**: Whenever we're done fixing an issue, list out what files were changed for tracking purposes
+- Before building new functions, check if existing functions can be reused
+- Prefer solid, well-architected solutions over hacky fixes
+- Always suggest thorough testing for new functions and fixes to ensure reliability
+- Test edge cases and error scenarios
+- **Logging Removal**:
+  - Temporary debug logs: Remove automatically once feature works (no confirmation needed)
+  - Evergreen logs: Keep; ask before removing logs added intentionally for ongoing needs
+
+## Dart Rules
+- **Never use `dynamic` type** - Use proper types, generics, or `Object?` if the type is truly unknown
+- Prefer explicit types over `dynamic` - it defeats Dart's type safety
+- Use proper type definitions, classes, or union types (sealed classes) instead of `dynamic`
+- If you must use `dynamic` temporarily (e.g., during migration), add a TODO comment explaining why and when it should be fixed
+- Avoid `var` when the type is not obvious from context - prefer explicit types
+
+## Logging
+- **Always use the logger from `lib/core/logging/log.dart` instead of `print()`, `debugPrint()`, or `print()` methods**
+- Import: `import 'package:steadfast_flutter/core/logging/log.dart';`
+- Use appropriate log levels:
+  - `log.d()` for debug/verbose information
+  - `log.i()` for general information
+  - `log.w()` for warnings
+  - `log.e()` for errors (include error and stackTrace when available)
+- Never use `print()`, `debugPrint()`, or `print()` directly
+- Example: `log.e('Failed to create journal', error: e, stackTrace: stackTrace)`
+
+## Entity Naming
+- **Important:** Use consistent naming throughout the codebase
+- Domain entities: `Journal`, `Entry`, etc. (PascalCase)
+- Repository interfaces: `JournalRepository`, `EntryRepository` (PascalCase + Repository)
+- Repository implementations: `JournalRepositoryImpl`, `EntryRepositoryImpl` (PascalCase + RepositoryImpl)
+- Table names: `journals`, `entries` (lowercase, plural)
+- **Database fields**: Use lowercase (e.g., `createdby`, `createdat`, `issynced`, not camelCase)
+- **Dart/domain naming**: Use standard Dart conventions (camelCase: `createdBy`, `createdAt`, `isSynced`)
+- **Mapping**: Use mappers/DAOs to translate between Dart naming and DB column naming
+- **Functions/variables**: Use standard Dart conventions (camelCase)
+- **CRITICAL**: Be consistent with naming across files - if using `userId` in one place, don't use `userid`, `USERid`, or `userID` elsewhere
+- **IDs**: Use UUIDs/GUIDs for all IDs
+- Use clear, descriptive names that reflect the domain
+- If introducing a new type of naming (datatype, functions, etc. - get permisison BEFORE building a bunch of code)
+
+## Architecture Guardrails (The Constitution)
+
+### Hard Boundaries (Non-negotiable)
+
+**Layer Structure:**
+- `lib/domain/` - Pure Dart, NO Flutter imports
+- `lib/data/` - Repositories, adapters, database, remote clients
+- `lib/application/` - View models, controllers, providers (Riverpod)
+- `lib/ui/` - Widgets, components, screens, routing, theme
+
+**Allowed imports:**
+- UI (`lib/ui/**`) may import: application (providers), ui (components, design system), domain (models)
+- Application (`lib/application/**`) may import: repositories, domain, sync (only via orchestrator)
+- Data (`lib/data/**`) may import: domain, database, remote clients
+- Domain (`lib/domain/**`) may import: Dart SDK libraries only (`dart:*`)
+
+**Forbidden imports:**
+- UI must NOT import data layer (repositories, database, remote clients)
+- Domain must NOT import Flutter or any app layers (data, application, ui)
+- Domain must NOT import third-party packages (keep it pure Dart for testability)
+- Data must NOT import UI or application
+- Application must NOT import UI directly (use providers)
+
+### Data Rules
+- SQLite (Drift) is the source of truth for UI
+- Supabase is a replica / sync courier
+- **Domain Models**: Allow small invariants, constructors, and validation in domain types
+  - ✅ OK: Entry enforces "title not empty", normalizes dates, validates formats
+  - ❌ NOT OK: Entry fetches from repositories, makes network calls, manages state
+  - Keep orchestration (network/db/state) out of domain
+- Offline-first: local database is always available, remote sync is eventual consistency
+- **CRITICAL - Date/Time Handling**:
+  - ✅ **ALWAYS USE**: UTC timestamps for all dates written to database
+  - ✅ **FORMAT**: Unix time in **MILLISECONDS** (never seconds) or ISO 8601 strings
+  - ✅ **SYNC**: Pass these values to Supabase without transformation
+  - **Display**: Transform timestamps to human-readable format only for UI display
+- **CRITICAL - Deletion Handling**:
+  - ❌ **NEVER** delete records directly from database in normal operations
+  - ✅ **ALWAYS** use repository delete methods or deletion utilities (soft delete)
+  - **Why**: Deletes must be tracked for sync (deletion log/outbox pattern)
+  - Multi-device sync requires deletion tracking to propagate deletions to all user devices
+  - **Exception - Hard Delete**: Only via maintenance/purge utilities for:
+    - Local cache cleanup
+    - User "clear data" actions
+    - Retention policies
+    - Must be documented and intentional
+
+### Design System Rules
+- **Tokens are the source of truth** - defined in `lib/ui/tokens/`
+- **NO hardcoded UI values** in `lib/ui/**` code:
+  - No hardcoded colors (use `AppTheme.color.*`)
+  - No hardcoded spacing (use `AppTheme.space.*`)
+  - No hardcoded radii (use `AppTheme.radius.*`)
+  - No hardcoded typography (use `AppTheme.text.*`)
+  - No hardcoded shadows, borders, durations, icon sizes
+- All UI values must come from semantic layer (`AppTheme`)
+- Exception: The number `0` where semantically appropriate (e.g., zero padding)
+- Use three-layer system: tokens → base → semantic
+- **Flat Design - No Elevation**: The design system uses a flat design with no elevation or shadows
+  - All buttons must have `elevation: 0` in their ButtonStyle
+  - Avoid elevation, shadows, or z-index effects throughout the UI
+  - Use color contrast and borders instead of elevation for visual hierarchy
+
+### Testing Rules
+- Build and run automated tests when configured
+- Document test results in relevant phase documentation files (`docs/steps/phase-1/*.md`)
+- Test repository functions before building production UI
+- Unit tests for domain layer (pure Dart logic)
+- Golden tests for UI components (planned for Phase 2)
+- Always test edge cases and error scenarios
+- Test both success and failure paths
+
+### Organization Rules
+- Organize code by layer first, then by feature when appropriate
+- Maintain consistent structure across all features
+- Keep code organized from the start - reorganization is much harder later
+- Good organization is critical for maintainability and scalability
+- Follow the established directory structure in `docs/steps/phase-1/1.1-repo-structure.md`
+- ✅ **ALWAYS**: Store all documentation files (`.md`, guides, etc.) in `docs/`
+- ✅ **ALWAYS**: Store all scripts (`.py`, `.sh`, etc.) in `scripts/`
+- ❌ **NEVER**: Create documentation or script files in the project root
+
+## Flutter-Specific Rules
+
+### State Management
+- Use Riverpod for all state management
+- Providers defined in `lib/application/`
+- View models/controllers use Riverpod providers
+- Screens are "dumb" - compose components, don't contain business logic
+
+### Routing
+- Use go_router for navigation
+- Route definitions in `lib/ui/routing/routes.dart`
+- Router configuration in `lib/ui/routing/router.dart`
+- Screens are stateless widgets that compose UI components
+
+### Database
+- Use Drift for SQLite
+- Database schema in `lib/data/local/drift/`
+- Repositories use Drift DAOs
+- Migrations handled by Drift
+
+### Environment
+- Use `flutter_dotenv` for environment variables
+- `.env` file is gitignored
+- `.env.example` template is committed
+- Load environment in bootstrap phase
+
+### Imports
+- **Standard**: Use package imports everywhere (`package:steadfast_flutter/...`)
+- **Barrel Exports**: Use curated barrel exports to keep imports clean:
+  - `lib/ui/ui.dart` for most UI usage (components, semantic theme)
+  - Avoid exporting tokens/base directly by default (components should use semantic theme access)
+- **Screens/Components**: Prefer importing UI via barrel:
+  - ✅ `import 'package:steadfast_flutter/ui/ui.dart';`
+  - ❌ Avoid importing tokens/base directly in widgets (use semantic layer)
+- Keep imports clean and organized
+- Avoid circular dependencies
+
+## Repository Pattern
+- ✅ **ALWAYS USE**: Repository classes for all data access
+- ❌ **NEVER**: Direct database queries in UI code or application layer
+- **Architecture**: Database → Repository → Domain → Application → UI
+- Repositories implement domain interfaces
+- Repository implementations handle local database operations
+- Sync logic (when implemented) will be separate from repository implementations
