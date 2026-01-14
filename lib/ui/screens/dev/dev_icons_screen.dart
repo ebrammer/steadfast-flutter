@@ -26,7 +26,7 @@ class DevIconsScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: ListView(
-          padding: EdgeInsets.all(Space.lg),
+          padding: EdgeInsets.all(Space.x8),
           children: [
             Text(
               'Browse all available icons organized by semantic function.',
@@ -35,7 +35,7 @@ class DevIconsScreen extends StatelessWidget {
                 color: ThisColor.neutral600,
               ),
             ),
-            const SizedBox(height: Space.xl),
+            const SizedBox(height: Space.x12),
             ...sortedCategories.map((category) {
               final tokens = iconGroups[category] ?? [];
               return _buildIconGroup(context, category, tokens);
@@ -52,7 +52,7 @@ class DevIconsScreen extends StatelessWidget {
     List<String> tokens,
   ) {
     return Padding(
-      padding: EdgeInsets.only(bottom: Space.xl),
+      padding: EdgeInsets.only(bottom: Space.x12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -64,19 +64,19 @@ class DevIconsScreen extends StatelessWidget {
               color: ThisColor.neutral900,
             ),
           ),
-          const SizedBox(height: Space.md),
+          const SizedBox(height: Space.x6),
           Container(
             decoration: BoxDecoration(
               color: ThisColor.neutral50,
               borderRadius: BorderRadius.circular(8),
             ),
-            padding: EdgeInsets.all(Space.md),
+            padding: EdgeInsets.all(Space.x6),
             child: Column(
               children: [
                 for (int i = 0; i < tokens.length; i++) ...[
                   _buildIconRow(tokens[i]),
                   if (i < tokens.length - 1)
-                    Divider(height: Space.lg, color: ThisColor.neutral200),
+                    Divider(height: Space.x8, color: ThisColor.neutral200),
                 ],
               ],
             ),
@@ -88,7 +88,7 @@ class DevIconsScreen extends StatelessWidget {
 
   Widget _buildIconRow(String token) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: Space.md),
+      padding: EdgeInsets.symmetric(vertical: Space.x6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -101,12 +101,12 @@ class DevIconsScreen extends StatelessWidget {
               color: ThisColor.neutral900,
             ),
           ),
-          const SizedBox(height: Space.sm),
+          const SizedBox(height: Space.x4),
           // Icon sizes
           Row(
             children: _sizes.map((size) {
               return Padding(
-                padding: EdgeInsets.only(right: Space.md),
+                padding: EdgeInsets.only(right: Space.x6),
                 child: SizedBox(
                   width: 44,
                   height: 44,

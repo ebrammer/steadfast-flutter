@@ -4,13 +4,14 @@ import 'package:steadfast_flutter/ui/library/buttons/button.dart';
 import 'package:steadfast_flutter/ui/theme/app_theme.dart';
 import 'package:steadfast_flutter/ui/theme/icons/app_icon.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/icon.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/opacity.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/radius.dart';
 
 /// Base custom icon button widget.
 ///
 /// Provides full Material Design features (ripple, focus, hover, accessibility)
 /// with complete flexibility for sizing, spacing, and custom states.
-/// Supports selected/active states with custom backgrounds.
+/// Supports selected states with custom backgrounds.
 class ButtonIcon extends StatefulWidget {
   const ButtonIcon({
     super.key,
@@ -20,7 +21,7 @@ class ButtonIcon extends StatefulWidget {
     this.variant,
     this.isDestructive = false,
     this.iconColor,
-    this.activeIconColor,
+    this.selectedIconColor,
     this.backgroundColor,
     this.selectedBackgroundColor,
     this.selectedWeight,
@@ -36,6 +37,9 @@ class ButtonIcon extends StatefulWidget {
     this.splashColor,
     this.highlightColor,
     this.weight,
+    this.shape = ButtonShape.rectangular,
+    this.splashRadius,
+    this.enableFeedback = true,
   });
 
   /// Icon token (semantic identifier).
@@ -60,14 +64,14 @@ class ButtonIcon extends StatefulWidget {
   /// Icon color (optional, uses theme default if not provided).
   final Color? iconColor;
 
-  /// Icon color when selected (optional, uses iconColor if not provided).
-  final Color? activeIconColor;
-
   /// Background color (optional, uses transparent if not provided).
   final Color? backgroundColor;
 
   /// Background color when selected (optional, uses backgroundColor if not provided).
   final Color? selectedBackgroundColor;
+
+  /// Icon color when selected (optional, uses iconColor if not provided).
+  final Color? selectedIconColor;
 
   /// Icon weight/style when selected (optional).
   /// If not provided, defaults to 'fill' when selected.
@@ -92,11 +96,22 @@ class ButtonIcon extends StatefulWidget {
   /// Size constraints (optional, defaults to 40x40 minimum).
   final BoxConstraints? constraints;
 
-  /// Border radius (defaults to Radius.circle for circular buttons).
+  /// Border radius (defaults based on shape, overrides shape if provided).
   final BorderRadius? borderRadius;
 
   /// Semantic label for accessibility.
   final String? semanticLabel;
+
+  /// Button shape (rectangular, pill, circular).
+  /// Circular requires square dimensions (width == height in constraints).
+  final ButtonShape shape;
+
+  /// Splash radius for InkWell ripple effect (null uses InkWell default).
+  /// Set to 0 to disable splash effect.
+  final double? splashRadius;
+
+  /// Whether to enable haptic feedback on tap (defaults to true).
+  final bool enableFeedback;
 
   /// Whether to autofocus for keyboard navigation.
   final bool autofocus;
@@ -127,49 +142,40 @@ class _ButtonIconState extends State<ButtonIcon> {
   Color _getIconColor(BuildContext context, ThemeData theme) {
     final appTheme = AppTheme.of(context);
 
-    if (widget.disabled) {
-      // Use variant-specific disabled color if variant is set
-      if (widget.variant == Variant.secondary) {
-        return appTheme.color.buttonSecondaryIconDisabled;
-      } else if (widget.variant == Variant.tertiary) {
-        return appTheme.color.buttonTertiaryIconDisabled;
-      } else if (widget.variant == Variant.outline) {
-        return appTheme.color.buttonOutlineIconDisabled;
-      }
-      return theme.iconTheme.color?.withValues(alpha: 0.38) ??
-          theme.colorScheme.onSurface.withValues(alpha: 0.38);
-    }
+    // Get the normal icon color first
+    Color normalColor;
 
-    // Use activeIconColor when selected, otherwise use iconColor
-    if (widget.selected && widget.activeIconColor != null) {
-      return widget.activeIconColor!;
-    }
-
-    // If iconColor is explicitly provided, use it
-    if (widget.iconColor != null) {
-      return widget.iconColor!;
-    }
-
-    // If destructive, use error color
-    if (widget.isDestructive) {
-      return appTheme.color.error;
-    }
-
-    // Use variant-specific colors
-    if (widget.variant == Variant.primary) {
-      return theme.colorScheme.onPrimary;
+    // Use selectedIconColor when selected, otherwise use iconColor
+    if (widget.selected && widget.selectedIconColor != null) {
+      normalColor = widget.selectedIconColor!;
+    } else if (widget.iconColor != null) {
+      // If iconColor is explicitly provided, use it
+      normalColor = widget.iconColor!;
+    } else if (widget.isDestructive) {
+      // If destructive, use error color
+      normalColor = appTheme.color.error;
+    } else if (widget.variant == Variant.primary) {
+      normalColor = theme.colorScheme.onPrimary;
     } else if (widget.variant == Variant.secondary) {
-      return appTheme.color.buttonSecondaryIcon;
+      normalColor = appTheme.color.buttonSecondaryIcon;
     } else if (widget.variant == Variant.tertiary) {
-      return widget.selected
-          ? appTheme.color.buttonTertiaryIconActive
-          : appTheme.color.buttonTertiaryIcon;
+      // For tertiary icon buttons, use same settings as tertiary text buttons
+      normalColor = widget.selected
+          ? appTheme.color.buttonSelectedForeground
+          : appTheme.color.buttonTertiaryText;
     } else if (widget.variant == Variant.outline) {
-      return appTheme.color.buttonOutlineIcon;
+      normalColor = appTheme.color.buttonOutlineIcon;
+    } else {
+      // Default fallback
+      normalColor = theme.iconTheme.color ?? theme.colorScheme.onSurface;
     }
 
-    // Default fallback
-    return theme.iconTheme.color ?? theme.colorScheme.onSurface;
+    // Apply alpha to normal color when disabled
+    if (widget.disabled) {
+      return normalColor.withValues(alpha: Alpha.disabledIcon);
+    }
+
+    return normalColor;
   }
 
   Color _getBackgroundColor(BuildContext context, ThemeData theme) {
@@ -200,25 +206,26 @@ class _ButtonIconState extends State<ButtonIcon> {
 
     if (widget.selected) {
       // Use selectedBackgroundColor if provided, otherwise use baseBackgroundColor or default
+      // For tertiary (transparent), treat transparent as null to use default selected background
       return widget.selectedBackgroundColor ??
-          baseBackgroundColor ??
-          theme.colorScheme.primaryContainer.withValues(alpha: 0.12);
+          (isTransparent ? null : baseBackgroundColor) ??
+          appTheme.color.buttonSelectedBackground;
     }
 
     if (_isPressed) {
       if (isTransparent) {
         return Colors.transparent;
       }
-      return baseBackgroundColor?.withValues(alpha: 0.1) ??
-          theme.colorScheme.onSurface.withValues(alpha: 0.1);
+      return baseBackgroundColor?.withValues(alpha: Alpha.selected) ??
+          theme.colorScheme.onSurface.withValues(alpha: Alpha.selected);
     }
 
     if (_isHovered || _isFocused) {
       if (isTransparent) {
         return Colors.transparent;
       }
-      return baseBackgroundColor?.withValues(alpha: 0.05) ??
-          theme.colorScheme.onSurface.withValues(alpha: 0.05);
+      return baseBackgroundColor?.withValues(alpha: Alpha.overlaySubtle) ??
+          theme.colorScheme.onSurface.withValues(alpha: Alpha.overlaySubtle);
     }
 
     return baseBackgroundColor ?? Colors.transparent;
@@ -280,16 +287,31 @@ class _ButtonIconState extends State<ButtonIcon> {
       return widget.borderRadius!;
     }
 
-    // Use variant-specific defaults
-    if (widget.variant == Variant.primary ||
-        widget.variant == Variant.secondary ||
-        widget.variant == Variant.outline) {
-      // Primary, secondary, and outline use rounded corners
-      return BorderRadius.circular(Radius.md);
-    }
+    // Calculate based on shape
+    switch (widget.shape) {
+      case ButtonShape.circular:
+        // For circular, use a very large radius
+        // The actual circular shape will be enforced by constraints
+        return BorderRadius.circular(9999);
+      case ButtonShape.pill:
+        // Pill shape uses half the height (or width, whichever is smaller)
+        final constraints =
+            widget.constraints ??
+            const BoxConstraints(minWidth: 40, minHeight: 40);
+        final size = constraints.minHeight;
+        return BorderRadius.circular(size / 2);
+      case ButtonShape.rectangular:
+        // Use variant-specific defaults
+        if (widget.variant == Variant.primary ||
+            widget.variant == Variant.secondary ||
+            widget.variant == Variant.outline) {
+          // Primary, secondary, and outline use rounded corners
+          return BorderRadius.circular(Radius.md);
+        }
 
-    // Tertiary and no variant default to circular
-    return BorderRadius.circular(Radius.circle);
+        // Tertiary and no variant default to circular
+        return BorderRadius.circular(Radius.circle);
+    }
   }
 
   @override
@@ -329,28 +351,35 @@ class _ButtonIconState extends State<ButtonIcon> {
               color: backgroundColor,
               borderRadius: borderRadius,
               child: InkWell(
-                onTap: _isInteractive
-                    ? () {
-                        HapticFeedback.mediumImpact();
-                        widget.onPressed?.call();
-                      }
-                    : null,
                 onTapDown: _isInteractive
                     ? (_) => setState(() => _isPressed = true)
                     : null,
                 onTapUp: _isInteractive
-                    ? (_) => setState(() => _isPressed = false)
+                    ? (_) {
+                        setState(() => _isPressed = false);
+                        if (widget.enableFeedback) {
+                          HapticFeedback.mediumImpact();
+                        }
+                        widget.onPressed?.call();
+                      }
                     : null,
                 onTapCancel: _isInteractive
                     ? () => setState(() => _isPressed = false)
                     : null,
                 borderRadius: borderRadius,
-                splashColor:
-                    widget.splashColor ??
-                    theme.colorScheme.primary.withValues(alpha: 0.12),
-                highlightColor:
-                    widget.highlightColor ??
-                    theme.colorScheme.primary.withValues(alpha: 0.08),
+                radius: widget.splashRadius,
+                splashColor: widget.splashRadius == 0
+                    ? Colors.transparent
+                    : (widget.splashColor ??
+                          theme.colorScheme.primary.withValues(
+                            alpha: Alpha.pressed,
+                          )),
+                highlightColor: widget.splashRadius == 0
+                    ? Colors.transparent
+                    : (widget.highlightColor ??
+                          theme.colorScheme.primary.withValues(
+                            alpha: Alpha.hover,
+                          )),
                 child: Container(
                   padding: padding,
                   decoration: BoxDecoration(
@@ -359,7 +388,7 @@ class _ButtonIconState extends State<ButtonIcon> {
                         ? Border.all(
                             color: widget.disabled
                                 ? AppTheme.of(context).color.buttonOutlineBorder
-                                      .withValues(alpha: 0.38)
+                                      .withValues(alpha: Alpha.disabledBorder)
                                 : AppTheme.of(
                                     context,
                                   ).color.buttonOutlineBorder,

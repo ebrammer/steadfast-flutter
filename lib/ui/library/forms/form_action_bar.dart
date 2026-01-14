@@ -43,7 +43,7 @@ class FormActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(Space.lg),
+      padding: const EdgeInsets.all(Space.x8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -55,13 +55,14 @@ class FormActionBar extends StatelessWidget {
           // Right side: Cancel and Primary buttons
           Row(
             children: [
-              ButtonTertiary(
+              Button(
                 onPressed: cancelDisabled ? null : onCancel,
                 label: 'Cancel',
+                variant: Variant.tertiary,
                 disabled: cancelDisabled,
               ),
-              const SizedBox(width: Space.sm),
-              ButtonPrimary(
+              const SizedBox(width: Space.x4),
+              Button(
                 onPressed: onPrimary,
                 label: primaryLabel,
                 isLoading: primaryLoading,

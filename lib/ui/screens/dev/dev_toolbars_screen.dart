@@ -31,7 +31,7 @@ class _DevToolbarsScreenState extends State<DevToolbarsScreen> {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(Space.lg),
+          padding: const EdgeInsets.all(Space.x8),
           children: [
             _buildSection(
               title: 'ToolbarTop',
@@ -71,11 +71,7 @@ class _DevToolbarsScreenState extends State<DevToolbarsScreen> {
                 ),
                 _buildToolbarRow(
                   'Left Side Only',
-                  ToolbarTop(
-                    height: 56,
-                    onSettings: () {},
-                    onRoutine: () {},
-                  ),
+                  ToolbarTop(height: 56, onSettings: () {}, onRoutine: () {}),
                 ),
                 _buildToolbarRow(
                   'Right Side Only',
@@ -88,10 +84,7 @@ class _DevToolbarsScreenState extends State<DevToolbarsScreen> {
                 ),
                 _buildToolbarRow(
                   'Center Logo Only',
-                  ToolbarTop(
-                    height: 56,
-                    onLogo: () {},
-                  ),
+                  ToolbarTop(height: 56, onLogo: () {}),
                 ),
                 _buildToolbarRow(
                   'Custom Height',
@@ -129,15 +122,12 @@ class _DevToolbarsScreenState extends State<DevToolbarsScreen> {
             color: ThisColor.neutral900,
           ),
         ),
-        const SizedBox(height: Space.xs),
+        const SizedBox(height: Space.x2),
         Text(
           description,
-          style: TextStyle(
-            fontSize: FontSize.sm,
-            color: ThisColor.neutral600,
-          ),
+          style: TextStyle(fontSize: FontSize.sm, color: ThisColor.neutral600),
         ),
-        const SizedBox(height: Space.md),
+        const SizedBox(height: Space.x6),
         ...children,
       ],
     );
@@ -145,7 +135,7 @@ class _DevToolbarsScreenState extends State<DevToolbarsScreen> {
 
   Widget _buildToolbarRow(String label, Widget toolbar) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Space.lg),
+      padding: const EdgeInsets.only(bottom: Space.x8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -157,7 +147,7 @@ class _DevToolbarsScreenState extends State<DevToolbarsScreen> {
               color: ThisColor.neutral700,
             ),
           ),
-          const SizedBox(height: Space.sm),
+          const SizedBox(height: Space.x4),
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: ThisColor.neutral200),

@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:steadfast_flutter/ui/library/buttons/buttons.dart';
 import 'package:steadfast_flutter/ui/library/forms/form_action_bar.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/color.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/opacity.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/space.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/font_size.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/icon_token.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/radius.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/icon.dart';
 
 /// Prayer create screen.
 ///
@@ -63,7 +66,7 @@ class _PrayerCreateScreenState extends State<PrayerCreateScreen> {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: Space.lg),
+                padding: EdgeInsets.symmetric(horizontal: Space.x8),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -93,7 +96,7 @@ class _PrayerCreateScreenState extends State<PrayerCreateScreen> {
                       ),
                       onChanged: (_) => setState(() {}),
                     ),
-                    const SizedBox(height: Space.md),
+                    const SizedBox(height: Space.x6),
                     // Content input
                     TextField(
                       controller: _contentController,
@@ -125,13 +128,17 @@ class _PrayerCreateScreenState extends State<PrayerCreateScreen> {
                 // Add relationships button (placeholder)
                 ButtonIcon(
                   token: IconToken.actionAdd,
+                  size: IconSize.md,
+                  padding: const EdgeInsets.all(Space.x6),
                   onPressed: () {
                     // TODO: Implement relationships
                   },
+
                   variant: Variant.secondary,
+                  borderRadius: BorderRadius.circular(Radius.circle),
                   disabled: _isLoading,
                 ),
-                const SizedBox(width: Space.md),
+                const SizedBox(width: Space.x6),
                 // Multi-add toggle button
                 ButtonIcon(
                   token: IconToken.actionRepeat,
@@ -141,6 +148,11 @@ class _PrayerCreateScreenState extends State<PrayerCreateScreen> {
                   variant: Variant.tertiary,
                   selected: _isMultiAdd,
                   disabled: _isLoading,
+                  selectedBackgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.primary,
+                  selectedIconColor: ThisColor.white,
+                  splashColor: null,
                 ),
               ],
               onCancel: () => Navigator.of(context).pop(),

@@ -40,7 +40,7 @@ class DevThemeScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: ListView(
-          padding: EdgeInsets.all(Space.lg),
+          padding: EdgeInsets.all(Space.x8),
           children: [
             Text(
               'Components',
@@ -50,7 +50,7 @@ class DevThemeScreen extends StatelessWidget {
                 color: ThisColor.neutral900,
               ),
             ),
-            const SizedBox(height: Space.lg),
+            const SizedBox(height: Space.x8),
             _buildSectionCard(
               context,
               title: 'Buttons',
@@ -83,7 +83,7 @@ class DevThemeScreen extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return Card(
-      margin: EdgeInsets.only(bottom: Space.md),
+      margin: EdgeInsets.only(bottom: Space.x6),
       child: ListTile(
         title: Text(
           title,

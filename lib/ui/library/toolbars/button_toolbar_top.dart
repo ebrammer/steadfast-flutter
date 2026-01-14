@@ -75,7 +75,7 @@ class ButtonToolbarTop extends StatelessWidget {
       selected: selected,
       disabled: disabled,
       constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-      activeIconColor: selectedIconColor,
+      selectedIconColor: selectedIconColor,
       selectedWeight: selectedWeight,
       selectedBackgroundColor: selectedBackgroundColor,
       splashColor: splashColor,

@@ -121,7 +121,7 @@ ButtonIcon(
   token: IconToken.stateFavorite,
   onPressed: () {},
   selected: isFavorite,
-  activeIconColor: ThisColor.red500,
+  selectedIconColor: ThisColor.red500,
   selectedWeight: 'fill',
 )
 ```

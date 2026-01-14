@@ -29,7 +29,7 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: ThisColor.white,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(Space.lg),
+          padding: EdgeInsets.all(Space.x8),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -41,15 +41,15 @@ class HomeScreen extends StatelessWidget {
                   color: ThisColor.neutral900,
                 ),
               ),
-              const SizedBox(height: Space.xl),
+              const SizedBox(height: Space.x12),
               ElevatedButton(
                 onPressed: () => _navigateToPrayerCreate(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: ThisColor.blue600,
                   foregroundColor: ThisColor.white,
                   padding: EdgeInsets.symmetric(
-                    horizontal: Space.xl,
-                    vertical: Space.md,
+                    horizontal: Space.x12,
+                    vertical: Space.x6,
                   ),
                 ),
                 child: Text(
@@ -60,15 +60,15 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: Space.md),
+              const SizedBox(height: Space.x6),
               ElevatedButton(
                 onPressed: () => _navigateToDevTheme(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: ThisColor.neutral200,
                   foregroundColor: ThisColor.neutral900,
                   padding: EdgeInsets.symmetric(
-                    horizontal: Space.xl,
-                    vertical: Space.md,
+                    horizontal: Space.x12,
+                    vertical: Space.x6,
                   ),
                 ),
                 child: Text(

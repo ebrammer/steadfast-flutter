@@ -45,12 +45,14 @@ class AppThemeColors {
   Color get buttonPrimaryText => _colorScheme.onPrimary;
 
   /// Primary button background (disabled state)
+  /// Uses primary color with reduced opacity for less prominent appearance.
   Color get buttonPrimaryDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.12);
+      _colorScheme.primary.withValues(alpha: 0.4);
 
   /// Primary button text (disabled state)
+  /// Uses onSurface with reduced opacity for less prominent appearance.
   Color get buttonPrimaryTextDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.38);
+      _colorScheme.onSurface.withValues(alpha: 0.30);
 
   /// Secondary button background (gray scale)
   Color get buttonSecondary => _colorScheme.surfaceContainer;
@@ -59,18 +61,22 @@ class AppThemeColors {
   Color get buttonSecondaryText => _colorScheme.onSurface;
 
   /// Secondary button background (disabled state)
-  Color get buttonSecondaryDisabled => _colorScheme.surfaceContainer;
+  /// Uses surface container with reduced opacity for less prominent appearance.
+  Color get buttonSecondaryDisabled =>
+      _colorScheme.surfaceContainer.withValues(alpha: 0.4);
 
   /// Secondary button text (disabled state)
+  /// Uses onSurface with reduced opacity for less prominent appearance.
   Color get buttonSecondaryTextDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.38);
+      _colorScheme.onSurface.withValues(alpha: 0.30);
 
   /// Secondary button icon
   Color get buttonSecondaryIcon => _colorScheme.onSurface;
 
   /// Secondary button icon (disabled)
+  /// Note: ButtonIcon applies alpha directly to original color, this is for reference only.
   Color get buttonSecondaryIconDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.38);
+      _colorScheme.onSurface.withValues(alpha: 0.30);
 
   /// Tertiary button background (transparent)
   Color get buttonTertiary => Colors.transparent;
@@ -78,12 +84,13 @@ class AppThemeColors {
   /// Tertiary button text (default)
   Color get buttonTertiaryText => _colorScheme.onSurface.withValues(alpha: 0.7);
 
-  /// Tertiary button text (active state)
+  /// Tertiary button text (selected state)
   Color get buttonTertiaryTextActive => _colorScheme.onSurface;
 
   /// Tertiary button text (disabled)
+  /// Uses onSurface with reduced opacity for less prominent appearance.
   Color get buttonTertiaryTextDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.38);
+      _colorScheme.onSurface.withValues(alpha: 0.30);
 
   /// Tertiary button icon (default)
   Color get buttonTertiaryIcon => _colorScheme.onSurface.withValues(alpha: 0.7);
@@ -92,8 +99,9 @@ class AppThemeColors {
   Color get buttonTertiaryIconActive => _colorScheme.primary;
 
   /// Tertiary button icon (disabled)
+  /// Note: ButtonIcon applies alpha directly to original color, this is for reference only.
   Color get buttonTertiaryIconDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.38);
+      _colorScheme.onSurface.withValues(alpha: 0.30);
 
   /// Outline button background (transparent)
   Color get buttonOutline => Colors.transparent;
@@ -102,18 +110,26 @@ class AppThemeColors {
   Color get buttonOutlineText => _colorScheme.onSurface;
 
   /// Outline button text (disabled)
+  /// Uses onSurface with reduced opacity for less prominent appearance.
   Color get buttonOutlineTextDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.38);
+      _colorScheme.onSurface.withValues(alpha: 0.30);
 
   /// Outline button icon
   Color get buttonOutlineIcon => _colorScheme.onSurface;
 
   /// Outline button icon (disabled)
+  /// Note: ButtonIcon applies alpha directly to original color, this is for reference only.
   Color get buttonOutlineIconDisabled =>
-      _colorScheme.onSurface.withValues(alpha: 0.38);
+      _colorScheme.onSurface.withValues(alpha: 0.30);
 
   /// Outline button border
   Color get buttonOutlineBorder => _colorScheme.outline;
+
+  /// Selected button background (for tertiary and icon buttons when selected)
+  Color get buttonSelectedBackground => _colorScheme.primary;
+
+  /// Selected button foreground (text/icon color when selected)
+  Color get buttonSelectedForeground => _colorScheme.onPrimary;
 
   // ============================================================================
   // Background Colors
