@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:steadfast_flutter/ui/library/buttons/buttons.dart';
 import 'package:steadfast_flutter/ui/screens/dev/dev_theme_screen.dart';
 import 'package:steadfast_flutter/ui/screens/prayer_create_screen.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/color.dart';
+import 'package:steadfast_flutter/ui/screens/view_prayer.dart';
+import 'package:steadfast_flutter/ui/theme/app_theme.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/space.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/font_size.dart';
 
 /// Home screen.
 ///
@@ -23,10 +24,18 @@ class HomeScreen extends StatelessWidget {
     ).push(MaterialPageRoute(builder: (context) => const DevThemeScreen()));
   }
 
+  void _navigateToViewPrayer(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => const ViewPrayerScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = AppTheme.of(context);
+
     return Scaffold(
-      backgroundColor: ThisColor.white,
+      backgroundColor: theme.color.background,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(Space.x8),
@@ -35,49 +44,24 @@ class HomeScreen extends StatelessWidget {
             children: [
               Text(
                 'Steadfast: Faith',
-                style: TextStyle(
-                  fontSize: FontSize.xl4,
-                  fontWeight: FontWeight.w700,
-                  color: ThisColor.neutral900,
-                ),
+                style: theme.text.titlePrimary,
               ),
               const SizedBox(height: Space.x12),
-              ElevatedButton(
+              Button(
+                label: 'Create Prayer',
                 onPressed: () => _navigateToPrayerCreate(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: ThisColor.blue600,
-                  foregroundColor: ThisColor.white,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Space.x12,
-                    vertical: Space.x6,
-                  ),
-                ),
-                child: Text(
-                  'Create Prayer',
-                  style: TextStyle(
-                    fontSize: FontSize.lg,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
               ),
               const SizedBox(height: Space.x6),
-              ElevatedButton(
+              Button(
+                label: 'View Prayer',
+                onPressed: () => _navigateToViewPrayer(context),
+                variant: Variant.secondary,
+              ),
+              const SizedBox(height: Space.x6),
+              Button(
+                label: 'Design System',
                 onPressed: () => _navigateToDevTheme(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: ThisColor.neutral200,
-                  foregroundColor: ThisColor.neutral900,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Space.x12,
-                    vertical: Space.x6,
-                  ),
-                ),
-                child: Text(
-                  'Design System',
-                  style: TextStyle(
-                    fontSize: FontSize.lg,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+                variant: Variant.outline,
               ),
             ],
           ),

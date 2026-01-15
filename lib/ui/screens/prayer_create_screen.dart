@@ -4,7 +4,7 @@ import 'package:steadfast_flutter/ui/library/forms/form_action_bar.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/color.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/opacity.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/space.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/font_size.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/font.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/icon_token.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/radius.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/icon.dart';

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:steadfast_flutter/ui/library/toolbars/toolbar_top.dart';
 import 'package:steadfast_flutter/ui/theme/app_theme.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/space.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/font_size.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/font.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/color.dart';
 
 /// Dev toolbars screen.

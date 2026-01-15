@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:steadfast_flutter/ui/theme/app_theme.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/font_size.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/font.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/opacity.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/radius.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/space.dart';

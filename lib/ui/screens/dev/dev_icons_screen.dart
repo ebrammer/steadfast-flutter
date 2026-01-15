@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:steadfast_flutter/ui/theme/icons/app_icon.dart';
 import 'package:steadfast_flutter/ui/theme/icons/icon_tokens_helper.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/color.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/font_size.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/font.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/space.dart';
 
 /// Dev icons screen.

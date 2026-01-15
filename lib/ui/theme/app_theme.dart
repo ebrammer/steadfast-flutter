@@ -6,24 +6,60 @@ import 'package:flutter/material.dart';
 /// This decouples widgets from Material, allowing easy theme system swaps.
 /// Widgets should use AppTheme.of(context) instead of Theme.of(context).colorScheme.
 class AppTheme {
-  const AppTheme._(this._colorScheme);
+  const AppTheme._(this._colorScheme, this._textTheme);
 
   final ColorScheme _colorScheme;
+  final TextTheme _textTheme;
 
   /// Get AppTheme from BuildContext
   static AppTheme of(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return AppTheme._(colorScheme);
+    final ThemeData theme = Theme.of(context);
+    return AppTheme._(theme.colorScheme, theme.textTheme);
   }
 
   /// Color properties
   AppThemeColors get color => AppThemeColors(_colorScheme);
+
+  /// Typography properties
+  AppThemeTypography get text => AppThemeTypography(_textTheme, _colorScheme);
 
   /// Brightness (light/dark mode)
   Brightness get brightness => _colorScheme.brightness;
 
   /// Check if dark mode
   bool get isDark => _colorScheme.brightness == Brightness.dark;
+}
+
+/// Semantic typography properties.
+///
+/// Widgets should use these instead of Material's TextTheme directly.
+class AppThemeTypography {
+  const AppThemeTypography(this._textTheme, this._colorScheme);
+
+  final TextTheme _textTheme;
+  final ColorScheme _colorScheme;
+
+  // ============================================================================
+  // Primary Content
+  // ============================================================================
+
+  /// Large headline (e.g., screen titles).
+  TextStyle get titlePrimary => _textTheme.titleLarge ?? const TextStyle();
+
+  /// Body copy.
+  TextStyle get bodyPrimary => _textTheme.bodyLarge ?? const TextStyle();
+
+  /// Secondary body copy.
+  TextStyle get bodySecondary => (_textTheme.bodyMedium ?? const TextStyle())
+      .copyWith(color: _colorScheme.onSurface);
+
+  /// Small meta text (timestamps, labels).
+  TextStyle get meta => (_textTheme.labelMedium ?? const TextStyle()).copyWith(
+    color: _colorScheme.onSurface,
+  );
+
+  /// Button and action labels.
+  TextStyle get action => _textTheme.labelLarge ?? const TextStyle();
 }
 
 /// Semantic color properties.

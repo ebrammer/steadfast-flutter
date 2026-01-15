@@ -17,6 +17,12 @@ class FormActionBar extends StatelessWidget {
     this.primaryLoading = false,
     this.primaryDisabled = false,
     this.cancelDisabled = false,
+    this.cancelShape,
+    this.cancelPadding,
+    this.cancelMinimumSize,
+    this.primaryShape,
+    this.primaryPadding,
+    this.primaryMinimumSize,
   });
 
   /// Left side action buttons (icon buttons).
@@ -40,6 +46,24 @@ class FormActionBar extends StatelessWidget {
   /// Cancel button disabled state.
   final bool cancelDisabled;
 
+  /// Cancel button shape override.
+  final ButtonShape? cancelShape;
+
+  /// Cancel button padding override.
+  final EdgeInsets? cancelPadding;
+
+  /// Cancel button minimum size override.
+  final Size? cancelMinimumSize;
+
+  /// Primary button shape override.
+  final ButtonShape? primaryShape;
+
+  /// Primary button padding override.
+  final EdgeInsets? primaryPadding;
+
+  /// Primary button minimum size override.
+  final Size? primaryMinimumSize;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -60,6 +84,9 @@ class FormActionBar extends StatelessWidget {
                 label: 'Cancel',
                 variant: Variant.tertiary,
                 disabled: cancelDisabled,
+                shape: cancelShape ?? ButtonShape.rectangular,
+                padding: cancelPadding,
+                minimumSize: cancelMinimumSize,
               ),
               const SizedBox(width: Space.x4),
               Button(
@@ -67,6 +94,9 @@ class FormActionBar extends StatelessWidget {
                 label: primaryLabel,
                 isLoading: primaryLoading,
                 disabled: primaryDisabled,
+                shape: primaryShape ?? ButtonShape.rectangular,
+                padding: primaryPadding,
+                minimumSize: primaryMinimumSize,
               ),
             ],
           ),

@@ -4,6 +4,10 @@
 
 The design system follows a four-layer architecture: **Primitives → Adapter → Base → Semantic**. This ensures a single source of truth for all design values and prevents hardcoded UI constants.
 
+## External References
+
+- [Forui Text Field](https://forui.dev/docs/form/text-field)
+
 ## Layer Structure
 
 ### 1. Primitives Layer (`lib/ui/primitives/`)

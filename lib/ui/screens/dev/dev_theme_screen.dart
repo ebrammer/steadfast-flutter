@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:steadfast_flutter/ui/screens/dev/dev_buttons_screen.dart';
 import 'package:steadfast_flutter/ui/screens/dev/dev_icons_screen.dart';
 import 'package:steadfast_flutter/ui/screens/dev/dev_toolbars_screen.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/color.dart';
+import 'package:steadfast_flutter/ui/screens/dev/dev_text_fields_screen.dart';
+import 'package:steadfast_flutter/ui/screens/dev/dev_typography_screen.dart';
+import 'package:steadfast_flutter/ui/theme/app_theme.dart';
+import 'package:steadfast_flutter/ui/theme/icons/app_icon.dart';
+import 'package:steadfast_flutter/ui/theme/tokens/icon_token.dart';
 import 'package:steadfast_flutter/ui/theme/tokens/space.dart';
-import 'package:steadfast_flutter/ui/theme/tokens/font_size.dart';
 
 /// Dev theme screen.
 ///
@@ -30,13 +33,31 @@ class DevThemeScreen extends StatelessWidget {
     ).push(MaterialPageRoute(builder: (context) => const DevToolbarsScreen()));
   }
 
+  void _navigateToTypography(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(
+      MaterialPageRoute(builder: (context) => const DevTypographyScreen()),
+    );
+  }
+
+  void _navigateToTextFields(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(
+      MaterialPageRoute(builder: (context) => const DevTextFieldsScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = AppTheme.of(context);
+
     return Scaffold(
-      backgroundColor: ThisColor.white,
+      backgroundColor: theme.color.background,
       appBar: AppBar(
         title: const Text('Design System'),
-        backgroundColor: ThisColor.neutral50,
+        backgroundColor: theme.color.backgroundSecondary,
       ),
       body: SafeArea(
         child: ListView(
@@ -45,9 +66,9 @@ class DevThemeScreen extends StatelessWidget {
             Text(
               'Components',
               style: TextStyle(
-                fontSize: FontSize.xl2,
-                fontWeight: FontWeight.w700,
-                color: ThisColor.neutral900,
+                fontSize: theme.text.titlePrimary.fontSize,
+                fontWeight: theme.text.titlePrimary.fontWeight,
+                color: theme.color.textPrimary,
               ),
             ),
             const SizedBox(height: Space.x8),
@@ -69,6 +90,18 @@ class DevThemeScreen extends StatelessWidget {
               description: 'Top toolbar components',
               onTap: () => _navigateToToolbars(context),
             ),
+            _buildSectionCard(
+              context,
+              title: 'Typography',
+              description: 'Semantic text styles',
+              onTap: () => _navigateToTypography(context),
+            ),
+            _buildSectionCard(
+              context,
+              title: 'Text Fields',
+              description: 'Forui-style input fields',
+              onTap: () => _navigateToTextFields(context),
+            ),
             // TODO: Add more component sections as needed
           ],
         ),
@@ -82,22 +115,27 @@ class DevThemeScreen extends StatelessWidget {
     required String description,
     required VoidCallback onTap,
   }) {
+    final theme = AppTheme.of(context);
+
     return Card(
       margin: EdgeInsets.only(bottom: Space.x6),
       child: ListTile(
         title: Text(
           title,
           style: TextStyle(
-            fontSize: FontSize.lg,
-            fontWeight: FontWeight.w600,
-            color: ThisColor.neutral900,
+            fontSize: theme.text.bodyPrimary.fontSize,
+            fontWeight: theme.text.titlePrimary.fontWeight,
+            color: theme.color.textPrimary,
           ),
         ),
         subtitle: Text(
           description,
-          style: TextStyle(fontSize: FontSize.sm, color: ThisColor.neutral600),
+          style: theme.text.bodySecondary,
         ),
-        trailing: Icon(Icons.chevron_right, color: ThisColor.neutral400),
+        trailing: AppIcon(
+          token: IconToken.navCaretRight,
+          color: theme.color.textTertiary,
+        ),
         onTap: onTap,
       ),
     );
